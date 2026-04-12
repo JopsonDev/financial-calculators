@@ -13,20 +13,13 @@ public class Caculator {
 
         System.out.print("Please enter the loan length: ");
         int loanLength = myScanner.nextInt();
+
         double rate = interestRate / 100;
         double n = loanLength * 12;
         double monthlyInterest = rate / 12;
-        double monthlyInterestPayments = principal * (monthlyInterest * Math.pow(1 + monthlyInterest, n)) / (Math.pow(1 + monthlyInterest, n) - 1);
-        double totalInterest = (monthlyInterestPayments * n) - principal;
-        System.out.println("Your $" + principal + " loan at " + interestRate + "% interest for " + loanLength + " years");
-        System.out.printf("would have a %.2f with a total inerest of %.2f", monthlyInterestPayments, totalInterest);
-       // principla = userinput;
-       // interest rate = useriput;
-       // loan length = userinput;
+        double monthlyPayment = principal * (monthlyInterest * Math.pow(1 + monthlyInterest, n)) / (Math.pow(1 + monthlyInterest, n) - 1);
+        double totalInterest = (monthlyPayment * n) - principal;
 
-        // display expected monthly payments
-        // total interest
-
-        // formula M = P * (1 + i)^n / ((1 + i)^n ) - 1)
+        System.out.printf("Your $%,.2f loan at " + interestRate + "%% interest for " + loanLength + " years would have a $%,.2f with a total interest of $%,.2f", principal, monthlyPayment, totalInterest);
     }
 }
